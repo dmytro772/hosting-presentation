@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Презентація: Хостинг сайту</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1e293b;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .slide {
+      display: none;
+      background: #0f172a;
+      border: 2px solid #38bdf8;
+      border-radius: 16px;
+      padding: 40px;
+      width: 700px;
+      min-height: 360px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .slide.active {
+      display: block;
+    }
+    h1 {
+      color: #38bdf8;
+      font-size: 36px;
+      margin-top: 0;
+    }
+    h2 {
+      color: #7dd3fc;
+      margin-top: 0;
+    }
+    ul {
+      font-size: 20px;
+      line-height: 1.7;
+    }
+    img {
+      max-width: 220px;
+      border-radius: 10px;
+      display: block;
+      margin: 15px 0;
+    }
+    a {
+      color: #38bdf8;
+      font-size: 20px;
+      text-decoration: underline;
+    }
+    .controls {
+      margin-top: 25px;
+      display: flex;
+      justify-content: space-between;
+    }
+    button {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div>
+    <!-- Слайд 1: Заголовок 1 рівня <h1> -->
+    <div class="slide active">
+      <h1>Хостинг сайту</h1>
+      <p style="font-size: 22px;">Що таке хостинг, які його види існують та як розмістити власний сайт в інтернеті.</p>
+    </div>
+
+    <!-- Слайд 2: Маркований список <ul>..<li> -->
+    <div class="slide">
+      <h2>Основні види хостингу</h2>
+      <ul>
+        <li><b>Віртуальний хостинг (Shared)</b> — кілька сайтів працюють на одному сервері.</li>
+        <li><b>VPS / VDS</b> — виділений віртуальний сервер із власними ресурсами.</li>
+        <li><b>Хмарний хостинг (Cloud)</b> — розподілення навантаження між багатьма серверами.</li>
+        <li><b>Статичний хостинг (GitHub Pages)</b> — безкоштовний хостинг для HTML/CSS/JS сайтів.</li>
+      </ul>
+    </div>
+
+    <!-- Слайд 3: Зображення <img> -->
+    <div class="slide">
+      <h2>Веб-технології для сайту</h2>
+      <p style="font-size: 18px;">Основою будь-якої веб-сторінки на хостингу є мова розмітки HTML:</p>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/HTML5_logo_and_wordmark.svg/512px-HTML5_logo_and_wordmark.svg.png" alt="Логотип HTML5">
+    </div>
+
+    <!-- Слайд 4: Посилання <a>..</a> -->
+    <div class="slide">
+      <h2>Корисні посилання</h2>
+      <p style="font-size: 20px;">Дізнатися більше про роботу хостингу та публікацію сайтів:</p>
+      <p><a href="https://uk.wikipedia.org/wiki/Вебхостинг" target="_blank">Стаття про вебхостинг у Вікіпедії</a></p>
+      <p><a href="https://pages.github.com/" target="_blank">Офіційна сторінка GitHub Pages</a></p>
+    </div>
+
+    <div class="controls">
+      <button onclick="changeSlide(-1)">← Назад</button>
+      <button onclick="changeSlide(1)">Далі →</button>
+    </div>
+  </div>
+
+  <script>
+    let current = 0;
+    const slides = document.querySelectorAll('.slide');
+    function changeSlide(step) {
+      slides[current].classList.remove('active');
+      current = (current + step + slides.length) % slides.length;
+      slides[current].classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
